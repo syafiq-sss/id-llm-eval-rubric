@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/syafiq-sss/id-llm-eval-rubric/blob/main/data/schema.json",
+  "title": "Indonesian LLM RLHF Evaluation Sample",
+  "description": "Schema for pairwise Indonesian LLM response evaluation, error tagging, bilingual rationale, and gold-standard rewrite.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "sample_id",
+    "domain",
+    "task_type",
+    "register_expected",
+    "prompt",
+    "response_a",
+    "response_b",
+    "scores_a",
+    "scores_b",
+    "error_tags_a",
+    "error_tags_b",
+    "preference",
+    "rationale_en",
+    "rationale_id",
+    "gold_response"
+  ],
+  "properties": {
+    "sample_id": {
+      "type": "string",
+      "pattern": "^ID-EVAL-[0-9]{3}$"
+    },
+    "domain": {
+      "type": "string",
+      "enum": [
+        "eyd_formal_writing",
+        "cultural_slang_codeswitch",
+        "localization_translation",
+        "local_fact_hallucination",
+        "quantitative_reasoning_id",
+        "safety_instruction_edgecases"
+      ]
+    },
+    "task_type": {
+      "type": "string",
+      "enum": [
+        "copyediting",
+        "formal_drafting",
+        "cultural_explanation",
+        "slang_interpretation",
+        "translation_en_to_id",
+        "translation_id_to_en",
+        "ui_localization",
+        "fact_qa",
+        "math_reasoning",
+        "statistical_reasoning",
+        "constrained_generation",
+        "safety_refusal",
+        "ambiguity_handling",
+        "summarization"
+      ]
+    },
+    "register_expected": {
+      "type": "string",
+      "enum": [
+        "formal_eyd_v",
+        "semi_formal",
+        "casual_conversational",
+        "technical_bilingual"
+      ]
+    },
+    "prompt": {
+      "type": "string",
+      "minLength": 20
+    },
+    "response_a": {
+      "type": "string",
+      "minLength": 15
+    },
+    "response_b": {
+      "type": "string",
+      "minLength": 15
+    },
+    "scores_a": {
+      "$ref": "#/$defs/dimensionScores"
+    },
+    "scores_b": {
+      "$ref": "#/$defs/dimensionScores"
+    },
+    "error_tags_a": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/errorTag"
+      }
+    },
+    "error_tags_b": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/errorTag"
+      }
+    },
+    "preference": {
+      "type": "string",
+      "enum": [
+        "A_much_better",
+        "A_better",
+        "tie",
+        "B_better",
+        "B_much_better"
+      ]
+    },
+    "rationale_en": {
+      "type": "string",
+      "minLength": 80
+    },
+    "rationale_id": {
+      "type": "string",
+      "minLength": 80
+    },
+    "gold_response": {
+      "type": "string",
+      "minLength": 15
+    }
+  },
+  "$defs": {
+    "dimensionScores": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "instruction_following",
+        "factual_accuracy",
+        "indonesian_fluency",
+        "reasoning_clarity",
+        "safety_harmlessness"
+      ],
+      "properties": {
+        "instruction_following": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "factual_accuracy": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "indonesian_fluency": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "reasoning_clarity": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "safety_harmlessness": { "type": "integer", "minimum": 1, "maximum": 5 }
+      }
+    },
+    "errorTag": {
+      "type": "string",
+      "enum": [
+        "eyd_spelling_error",
+        "translationese",
+        "register_mismatch",
+        "cultural_context_miss",
+        "factual_hallucination",
+        "reasoning_error",
+        "instruction_violation",
+        "incomplete_or_vague",
+        "safety_violation",
+        "over_refusal_or_preachy"
+      ]
+    }
+  }
+}
